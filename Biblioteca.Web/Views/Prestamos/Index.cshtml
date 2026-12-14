@@ -1,0 +1,33 @@
+@model IEnumerable<Biblioteca.Web.Models.Prestamo>
+<h2>Gestión de Préstamos</h2>
+<a asp-action="Crear" class="btn btn-primary mb-3">Registrar Préstamo</a>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+<table class="table table-bordered">
+    <thead><tr><th>Lector</th><th>Libro</th><th>Préstamo</th><th>Fecha Límite</th><th>Estado</th><th>Multa</th><th>Devolución</th></tr></thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Lector</td>
+                <td>@p.TituloLibro</td>
+                <td>@p.FechaPrestamo.ToShortDateString()</td>
+                <td>@p.FechaLimite.ToShortDateString()</td>
+                <td>@p.Estado</td>
+                <td>S/ @p.Multa.ToString("0.00")</td>
+                <td>
+                    @if (p.Estado == "Activo")
+                    {
+                        <form asp-action="Devolver" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="id" value="@p.Id" />
+                            <input type="date" name="fechaDevolucion" class="form-control form-control-sm" />
+                            <button type="submit" class="btn btn-sm btn-warning">Devolver</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
