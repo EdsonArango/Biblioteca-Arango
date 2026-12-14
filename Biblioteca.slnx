@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Biblioteca.Tests/Biblioteca.Tests.csproj" />
+  <Project Path="Biblioteca.Web/Biblioteca.Web.csproj" />
+</Solution>
