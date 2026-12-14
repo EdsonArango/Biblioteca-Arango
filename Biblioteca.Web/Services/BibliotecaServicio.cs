@@ -110,6 +110,6 @@ public class BibliotecaServicio : IBibliotecaServicio
     public decimal CalcularMulta(DateTime fechaLimite, DateTime fechaDevolucion)
     {
         int diasRetraso = (fechaDevolucion.Date - fechaLimite.Date).Days;
-        return diasRetraso > 0 ? diasRetraso * 2.00m : 0.00m;
+        return diasRetraso > 0 ? diasRetraso * 1.50m : 0.00m;
     }
 }
