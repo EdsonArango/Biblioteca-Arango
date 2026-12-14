@@ -1,0 +1,33 @@
+name: CI — Biblioteca Municipal
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar-y-probar:
+    name: Compilar y probar (.NET 10)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Instalar .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restaurar dependencias
+        run: dotnet restore Biblioteca.slnx
+
+      - name: Compilar
+        run: dotnet build Biblioteca.slnx --configuration Release --no-restore
+
+      - name: Ejecutar pruebas
+        run: dotnet test Biblioteca.slnx --configuration Release --no-build --verbosity normal
