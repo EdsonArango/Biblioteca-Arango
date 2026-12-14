@@ -1,0 +1,13 @@
+@model Biblioteca.Web.Models.Libro
+<h2>Registrar Libro</h2>
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+<form asp-action="Crear" method="post">
+    <div class="mb-2"><label>Título</label><input asp-for="Titulo" class="form-control" /></div>
+    <div class="mb-2"><label>Autor</label><input asp-for="Autor" class="form-control" /></div>
+    <div class="mb-2"><label>Ejemplares (1-50)</label><input asp-for="EjemplaresDisponibles" type="number" class="form-control" /></div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>

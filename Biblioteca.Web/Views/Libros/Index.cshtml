@@ -1,0 +1,12 @@
+@model IEnumerable<Biblioteca.Web.Models.Libro>
+<h2>Catálogo de Libros</h2>
+<a asp-action="Crear" class="btn btn-primary mb-3">Registrar Nuevo Libro</a>
+<table class="table table-bordered">
+    <thead><tr><th>Título</th><th>Autor</th><th>Ejemplares Disponibles</th></tr></thead>
+    <tbody>
+        @foreach (var l in Model)
+        {
+            <tr><td>@l.Titulo</td><td>@l.Autor</td><td>@l.EjemplaresDisponibles</td></tr>
+        }
+    </tbody>
+</table>

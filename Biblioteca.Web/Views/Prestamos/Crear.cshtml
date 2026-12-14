@@ -1,0 +1,20 @@
+<h2>Registrar Préstamo</h2>
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+<form asp-action="Crear" method="post">
+    <div class="mb-2">
+        <label>Libro</label>
+        <select name="libroId" class="form-select">
+            @foreach (var l in ViewBag.Libros)
+            {
+                <option value="@l.Id">@l.Titulo (Disp: @l.EjemplaresDisponibles)</option>
+            }
+        </select>
+    </div>
+    <div class="mb-2"><label>Lector</label><input name="lector" class="form-control" /></div>
+    <div class="mb-2"><label>Plazo (1 a 14 días)</label><input name="diasPlazo" type="number" value="7" class="form-control" /></div>
+    <button type="submit" class="btn btn-success">Prestar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
